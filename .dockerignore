@@ -1,0 +1,7 @@
+sns
+*.db
+data/
+.git/
+.gitignore
+README.md
+*.log

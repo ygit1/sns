@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.User.Username}} (@{{.User.Username}}) - Advanced SNS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f7f9fa;
+            color: #14171a;
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1da1f2;
+            text-decoration: none;
+        }
+        
+        .navbar-nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: #657786;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        
+        .nav-link:hover {
+            color: #1da1f2;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+        
+        .btn-primary {
+            background: #1da1f2;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1991db;
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #1da1f2;
+            border: 2px solid #1da1f2;
+        }
+        
+        .btn-secondary:hover {
+            background: #1da1f2;
+            color: white;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: #657786;
+            border: 1px solid #e1e8ed;
+        }
+        
+        .btn-outline:hover {
+            background: #f7f9fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .profile-header {
+            background: white;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .profile-cover {
+            height: 200px;
+            background: linear-gradient(135deg, #1da1f2 0%, #1991db 100%);
+            position: relative;
+        }
+        
+        .profile-info {
+            padding: 20px;
+            position: relative;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #1da1f2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 2.5rem;
+            position: absolute;
+            top: -60px;
+            left: 20px;
+            border: 5px solid white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .profile-actions {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        
+        .profile-details {
+            margin-top: 60px;
+        }
+        
+        .profile-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .profile-username {
+            color: #657786;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+        
+        .profile-bio {
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .profile-stats {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .stat {
+            color: #657786;
+        }
+        
+        .stat-number {
+            font-weight: 700;
+            color: #14171a;
+        }
+        
+        .content-area {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .posts-section {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .section-header {
+            padding: 20px;
+            border-bottom: 1px solid #e1e8ed;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .post {
+            padding: 20px;
+            border-bottom: 1px solid #e1e8ed;
+            transition: background 0.2s;
+        }
+        
+        .post:hover {
+            background: #f7f9fa;
+        }
+        
+        .post:last-child {
+            border-bottom: none;
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .post-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #1da1f2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .post-info {
+            flex: 1;
+        }
+        
+        .post-user {
+            font-weight: 600;
+            color: #14171a;
+        }
+        
+        .post-time {
+            color: #657786;
+            font-size: 0.9rem;
+            margin-left: 10px;
+        }
+        
+        .post-content {
+            margin: 15px 0;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+        
+        .post-image {
+            max-width: 100%;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .post-actions {
+            display: flex;
+            gap: 50px;
+            margin-top: 15px;
+        }
+        
+        .post-action {
+            background: none;
+            border: none;
+            color: #657786;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .post-action:hover {
+            background: rgba(29, 161, 242, 0.1);
+            color: #1da1f2;
+        }
+        
+        .empty-state {
+            padding: 40px;
+            text-align: center;
+            color: #657786;
+        }
+        
+        @media (max-width: 768px) {
+            .profile-cover {
+                height: 150px;
+            }
+            
+            .profile-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 1.8rem;
+                top: -40px;
+            }
+            
+            .profile-details {
+                margin-top: 40px;
+            }
+            
+            .profile-stats {
+                gap: 20px;
+            }
+            
+            .navbar-content {
+                padding: 10px 20px;
+            }
+            
+            .container {
+                padding: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ナビゲーション -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="/dashboard" class="navbar-brand">🐦 Advanced SNS</a>
+            <div class="navbar-nav">
+                {{if .Authenticated}}
+                <a href="/dashboard" class="nav-link">ホーム</a>
+                <a href="/logout" class="btn btn-outline">ログアウト</a>
+                {{else}}
+                <a href="/" class="btn btn-primary">ログイン</a>
+                {{end}}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- プロフィールヘッダー -->
+        <div class="profile-header">
+            <div class="profile-cover"></div>
+            <div class="profile-info">
+                <div class="profile-avatar">{{substr .User.Username 0 1 | upper}}</div>
+                
+                {{if .Authenticated}}
+                <div class="profile-actions">
+                    {{if .IsOwnProfile}}
+                    <button class="btn btn-outline">プロフィール編集</button>
+                    {{else if .IsFollowing}}
+                    <form method="POST" action="/unfollow/{{.User.Username}}" style="display: inline;">
+                        <button type="submit" class="btn btn-secondary">フォロー中</button>
+                    </form>
+                    {{else}}
+                    <form method="POST" action="/follow/{{.User.Username}}" style="display: inline;">
+                        <button type="submit" class="btn btn-primary">フォローする</button>
+                    </form>
+                    {{end}}
+                </div>
+                {{end}}
+                
+                <div class="profile-details">
+                    <h1 class="profile-name">{{.User.Username}}</h1>
+                    <div class="profile-username">@{{.User.Username}}</div>
+                    
+                    {{if .User.Bio}}
+                    <div class="profile-bio">{{.User.Bio}}</div>
+                    {{end}}
+                    
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <span class="stat-number">{{.FollowingCount}}</span> フォロー中
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">{{.FollowerCount}}</span> フォロワー
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- コンテンツエリア -->
+        <div class="content-area">
+            <div class="posts-section">
+                <div class="section-header">投稿</div>
+                
+                {{range .Posts}}
+                <div class="post">
+                    <div class="post-header">
+                        <div class="post-avatar">{{if .Username}}{{substr .Username 0 1 | upper}}{{else}}U{{end}}</div>
+                        <div class="post-info">
+                            <span class="post-user">{{.Username}}</span>
+                            <span class="post-time">{{timeAgo .CreatedAt}}</span>
+                        </div>
+                    </div>
+                    <div class="post-content">{{formatContent .Content}}</div>
+                    {{if .ImageURL}}
+                    <img src="{{.ImageURL}}" alt="投稿画像" class="post-image">
+                    {{end}}
+                    <div class="post-actions">
+                        <button class="post-action">
+                            ❤️ {{.LikeCount}}
+                        </button>
+                        <button class="post-action">
+                            💬 返信
+                        </button>
+                        <button class="post-action">
+                            🔄 シェア
+                        </button>
+                    </div>
+                </div>
+                {{else}}
+                <div class="empty-state">
+                    <p>まだ投稿がありません</p>
+                </div>
+                {{end}}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // フォームボタンのクリック処理
+        document.querySelectorAll('form button').forEach(button => {
+            button.addEventListener('click', function() {
+                this.disabled = true;
+                this.textContent = '処理中...';
+                this.closest('form').submit();
+            });
+        });
+    </script>
+</body>
+</html>

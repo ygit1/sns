@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.title}}</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="description" content="Advanced SNS - Connect with friends and share your thoughts">
+    <meta name="theme-color" content="#1da1f2">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐦</text></svg>">
+</head>
+<body>
+    <!-- Content will be dynamically loaded by JavaScript -->
+    <div id="app">
+        <div style="display: flex; justify-content: center; align-items: center; height: 100vh; background: linear-gradient(135deg, #1da1f2 0%, #1991db 100%);">
+            <div style="text-align: center; color: white;">
+                <div class="loading" style="border-color: rgba(255,255,255,0.3); border-top-color: white; margin: 0 auto 20px;"></div>
+                <h2 style="margin: 0; font-weight: 300;">Loading Advanced SNS...</h2>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+    
+    <script>
+        // Service worker for offline support (future enhancement)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                // navigator.serviceWorker.register('/sw.js');
+            });
+        }
+        
+        // Add some loading animations and error handling
+        window.addEventListener('error', (e) => {
+            console.error('Application error:', e.error);
+        });
+        
+        window.addEventListener('unhandledrejection', (e) => {
+            console.error('Unhandled promise rejection:', e.reason);
+        });
+    </script>
+</body>
+</html>

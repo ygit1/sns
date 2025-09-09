@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  sns:
+    build: .
+    ports:
+      - "9999:9999"
+    environment:
+      - PORT=9999
+      - DATABASE_URL=/data/sns.db
+    volumes:
+      - ./data:/data
